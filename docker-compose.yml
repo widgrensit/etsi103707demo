@@ -32,7 +32,7 @@ services:
   # Seeds the sample users once chatli has created its tables on boot.
   # Schema comes from each app's kura migrations, not from sql init.
   seeder:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     depends_on: [ chatli ]
     restart: on-failure
     environment:
@@ -44,7 +44,7 @@ services:
       do echo 'waiting for chatli tables...'; sleep 2; done;
       psql -h db -U postgres -d chatli -f /seed/seed.sql"
   db:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     command: -c 'max_connections=2000'
     environment:
       POSTGRES_PASSWORD: root
